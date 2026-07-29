@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DynamicCompoundCalculator.Android.Views.SettingsPage"
+             Title="设置">
+    <ScrollView><VerticalStackLayout Padding="20,18,20,36" Spacing="14">
+        <VerticalStackLayout><Label Text="设置与数据" Style="{StaticResource PageTitle}" /><Label Text="主题、图表与跨设备方案迁移" Style="{StaticResource Subtitle}" /></VerticalStackLayout>
+        <Border Style="{StaticResource Card}"><VerticalStackLayout Spacing="12">
+            <Label Text="外观" Style="{StaticResource SectionTitle}" />
+            <Label Text="应用主题" Style="{StaticResource Caption}" /><Picker ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme}" />
+            <Grid ColumnDefinitions="*,Auto"><VerticalStackLayout><Label Text="平滑曲线" FontFamily="OpenSansSemibold" /><Label Text="仅影响图表，不改变 decimal 计算结果" Style="{StaticResource Caption}" /></VerticalStackLayout><Switch Grid.Column="1" IsToggled="{Binding SmoothCharts}" OnColor="{StaticResource Primary}" /></Grid>
+        </VerticalStackLayout></Border>
+        <Border Style="{StaticResource Card}"><VerticalStackLayout Spacing="10">
+            <Label Text="导入与导出" Style="{StaticResource SectionTitle}" />
+            <Button Text="分享当前方案 JSON" Command="{Binding ExportJsonCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="从文件导入 JSON" Command="{Binding ImportJsonCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Text="分享计算结果 Excel" Command="{Binding ExportExcelCommand}" />
+            <Label Text="JSON 与 Windows 版格式兼容；Excel 包含统计结果和每日明细。" Style="{StaticResource Caption}" />
+        </VerticalStackLayout></Border>
+        <Border Style="{StaticResource Card}"><VerticalStackLayout Spacing="8">
+            <Label Text="本地数据" Style="{StaticResource SectionTitle}" />
+            <Label Text="方案和最近计算结果保存在应用私有 SQLite 数据库，不会上传网络。" />
+            <Label Text="卸载应用会删除其私有数据；请先分享 JSON 进行备份。" Style="{StaticResource Caption}" />
+        </VerticalStackLayout></Border>
+        <Border BackgroundColor="{StaticResource PrimarySoft}" StrokeThickness="0" Padding="14"><Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape><Label Text="动态复利计算器 Android 1.0&#10;.NET 10 MAUI · 原生控件 · 无 WebView" TextColor="{StaticResource PrimaryDark}" FontSize="12" /></Border>
+    </VerticalStackLayout></ScrollView>
+</ContentPage>

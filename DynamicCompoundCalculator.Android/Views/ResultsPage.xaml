@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:DynamicCompoundCalculator.Android.Controls"
+             x:Class="DynamicCompoundCalculator.Android.Views.ResultsPage"
+             Title="结果">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,36" Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout><Label Text="计算结果" Style="{StaticResource PageTitle}" /><Label Text="统计、趋势、收益与回撤" Style="{StaticResource Subtitle}" /></VerticalStackLayout>
+                <Button Grid.Column="1" Text="导出 Excel" Command="{Binding ExportExcelCommand}" Style="{StaticResource SecondaryButton}" />
+            </Grid>
+
+            <Border Style="{StaticResource Card}" IsVisible="{Binding HasResult}">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="14">
+                    <VerticalStackLayout><Label Text="初始本金" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.InitialPrincipal, StringFormat='{0:N2}'}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1"><Label Text="最终余额" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.FinalBalance, StringFormat='{0:N2}'}" Style="{StaticResource MetricValue}" TextColor="{StaticResource Primary}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1"><Label Text="总收益" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.TotalProfit, StringFormat='{0:N2}'}" Style="{StaticResource MetricValue}" TextColor="{StaticResource Success}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1"><Label Text="总收益率" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.TotalReturnRate, StringFormat='{0:P2}'}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="2"><Label Text="累计追加" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.TotalContributions, StringFormat='{0:N2}'}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="1"><Label Text="累计取出" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.TotalWithdrawals, StringFormat='{0:N2}'}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="3"><Label Text="实际投入" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.ActualInvestedPrincipal, StringFormat='{0:N2}'}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="3" Grid.Column="1"><Label Text="计算天数" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.CalculationDays, StringFormat='{0} 天'}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="4"><Label Text="平均每日收益" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.AverageDailyProfit, StringFormat='{0:N2}'}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="4" Grid.Column="1"><Label Text="最大单日收益" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.MaximumDailyProfit, StringFormat='{0:N2}'}" Style="{StaticResource MetricValue}" TextColor="{StaticResource Success}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="5"><Label Text="最大单日亏损" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.MaximumDailyLoss, StringFormat='{0:N2}'}" Style="{StaticResource MetricValue}" TextColor="{StaticResource Danger}" /></VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="5" Grid.Column="1"><Label Text="最大回撤" Style="{StaticResource Caption}" /><Label Text="{Binding Result.Summary.MaximumDrawdown, StringFormat='{0:P2}'}" Style="{StaticResource MetricValue}" TextColor="{StaticResource Danger}" /></VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" IsVisible="{Binding HasResult}">
+                <VerticalStackLayout Spacing="8"><Label Text="模拟总结" Style="{StaticResource SectionTitle}" /><Label Text="{Binding Result.Summary.TextSummary}" LineHeight="1.35" /></VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}"><VerticalStackLayout><Label Text="余额曲线" Style="{StaticResource SectionTitle}" /><Label Text="点击图表查看对应日期" Style="{StaticResource Caption}" /><controls:SimulationChartView ItemsSource="{Binding Result.DailyResults}" ChartKind="Balance" Smooth="{Binding SmoothCharts}" /></VerticalStackLayout></Border>
+            <Border Style="{StaticResource Card}"><VerticalStackLayout><Label Text="本金与收益变化" Style="{StaticResource SectionTitle}" /><Label Text="橙色投入 · 绿色收益 · 蓝色余额" Style="{StaticResource Caption}" /><controls:SimulationChartView ItemsSource="{Binding Result.DailyResults}" ChartKind="PrincipalProfit" Smooth="{Binding SmoothCharts}" /></VerticalStackLayout></Border>
+            <Border Style="{StaticResource Card}"><VerticalStackLayout><Label Text="每日收益" Style="{StaticResource SectionTitle}" /><controls:SimulationChartView ItemsSource="{Binding Result.DailyResults}" ChartKind="DailyProfit" Smooth="False" /></VerticalStackLayout></Border>
+            <Border Style="{StaticResource Card}"><VerticalStackLayout><Label Text="回撤曲线" Style="{StaticResource SectionTitle}" /><controls:SimulationChartView ItemsSource="{Binding Result.DailyResults}" ChartKind="Drawdown" Smooth="{Binding SmoothCharts}" /></VerticalStackLayout></Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DynamicCompoundCalculator.Android.Views.RulesPage"
+             Title="规则">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,30" Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout><Label Text="复利阶段" Style="{StaticResource PageTitle}" /><Label Text="支持百分比、周期、固定倍数和固定金额" Style="{StaticResource Subtitle}" /></VerticalStackLayout>
+                <Button Grid.Column="1" Text="＋ 添加" Command="{Binding AddRateStageCommand}" />
+            </Grid>
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Scenario.RateStages}" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="7">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Entry Text="{Binding Name}" Placeholder="阶段名称" FontFamily="OpenSansSemibold" FontSize="17" />
+                                    <Switch Grid.Column="1" IsToggled="{Binding IsEnabled}" OnColor="{StaticResource Primary}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                    <VerticalStackLayout><Label Text="开始" Style="{StaticResource Caption}" /><DatePicker Date="{Binding StartDate}" /></VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1"><Label Text="结束" Style="{StaticResource Caption}" /><DatePicker Date="{Binding EndDate}" /></VerticalStackLayout>
+                                </Grid>
+                                <Label Text="利率类型" Style="{StaticResource Caption}" />
+                                <Picker ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Scenario.RateTypeOptions}"
+                                        ItemDisplayBinding="{Binding Display}" SelectedIndex="{Binding RateType, Converter={StaticResource EnumIndex}, ConverterParameter=InterestRateType}" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                    <VerticalStackLayout><Label Text="利率/倍数/金额" Style="{StaticResource Caption}" /><Entry Text="{Binding RateValue}" Keyboard="Numeric" /></VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1"><Label Text="间隔天数 N" Style="{StaticResource Caption}" /><Entry Text="{Binding IntervalDays}" Keyboard="Numeric" /></VerticalStackLayout>
+                                </Grid>
+                                <Entry Text="{Binding Notes}" Placeholder="备注（可选）" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                    <Button Text="复制" Style="{StaticResource SecondaryButton}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DuplicateRateStageCommand}" CommandParameter="{Binding .}" />
+                                    <Button Grid.Column="1" Text="删除" Style="{StaticResource DangerButton}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteRateStageCommand}" CommandParameter="{Binding .}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Text="启用阶段之间不能重叠；错误会在计算或保存时给出具体原因。" Style="{StaticResource Subtitle}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

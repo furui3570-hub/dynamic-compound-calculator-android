@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DynamicCompoundCalculator.Android.Views.DashboardPage"
+             Title="首页">
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20,18,20,30" Spacing="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="3">
+                        <Label Text="动态复利计算器" Style="{StaticResource PageTitle}" />
+                        <Label Text="按真实日期逐日模拟 · 金额使用 decimal" Style="{StaticResource Subtitle}" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1" BackgroundColor="{StaticResource PrimarySoft}" StrokeThickness="0" Padding="10,6">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                        <Label Text="Android" TextColor="{StaticResource PrimaryDark}" FontSize="11" FontFamily="OpenSansSemibold" />
+                    </Border>
+                </Grid>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout>
+                                <Label Text="当前方案" Style="{StaticResource Caption}" />
+                                <Label Text="{Binding Scenario.Name}" Style="{StaticResource SectionTitle}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding StatusMessage}" Style="{StaticResource Caption}" VerticalTextAlignment="Center" LineBreakMode="TailTruncation" MaximumWidthRequest="150" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                            <VerticalStackLayout><Label Text="复利阶段" Style="{StaticResource Caption}" /><Label Text="{Binding RateStageCount}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="资金计划" Style="{StaticResource Caption}" /><Label Text="{Binding FundEventCount}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2"><Label Text="特殊事件" Style="{StaticResource Caption}" /><Label Text="{Binding SpecialEventCount}" Style="{StaticResource MetricValue}" /></VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="基础设置" Style="{StaticResource SectionTitle}" />
+                        <Label Text="方案名称" Style="{StaticResource Caption}" />
+                        <Entry Text="{Binding Scenario.Name}" Placeholder="请输入方案名称" />
+                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
+                            <VerticalStackLayout><Label Text="初始本金" Style="{StaticResource Caption}" /><Entry Text="{Binding Scenario.InitialPrincipal}" Keyboard="Numeric" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="货币" Style="{StaticResource Caption}" /><Picker ItemsSource="{Binding Scenario.Currencies}" SelectedItem="{Binding Scenario.Currency}" /></VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout><Label Text="开始日期" Style="{StaticResource Caption}" /><DatePicker Date="{Binding Scenario.StartDate}" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="结束日期" Style="{StaticResource Caption}" /><DatePicker Date="{Binding Scenario.EndDate}" /></VerticalStackLayout>
+                        </Grid>
+                        <Label Text="{Binding Scenario.ValidationMessage}" TextColor="{StaticResource Danger}" FontSize="12" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Text="保存方案" Command="{Binding SaveScenarioCommand}" Style="{StaticResource SecondaryButton}" />
+                            <Button Grid.Column="1" Text="开始计算" Command="{Binding CalculateCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="方案管理" Style="{StaticResource SectionTitle}" />
+                        <Picker Title="选择已保存方案" ItemsSource="{Binding SavedScenarios}" SelectedItem="{Binding SelectedSavedScenario}" ItemDisplayBinding="{Binding Name}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Text="打开" Command="{Binding LoadSelectedScenarioCommand}" Style="{StaticResource SecondaryButton}" />
+                            <Button Grid.Column="1" Text="新建" Command="{Binding NewScenarioCommand}" Style="{StaticResource SecondaryButton}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Text="复制当前" Command="{Binding DuplicateScenarioCommand}" Style="{StaticResource SecondaryButton}" />
+                            <Button Grid.Column="1" Text="删除当前" Command="{Binding DeleteScenarioCommand}" Style="{StaticResource DangerButton}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+        <Grid BackgroundColor="#66000000" IsVisible="{Binding IsBusy}">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="12">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" WidthRequest="44" HeightRequest="44" />
+                <Label Text="正在处理…" TextColor="White" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DynamicCompoundCalculator.Android.Views.EventsPage"
+             Title="事件">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18,20,36" Spacing="18">
+            <VerticalStackLayout><Label Text="资金与特殊事件" Style="{StaticResource PageTitle}" /><Label Text="当天先处理资金，再收益、费税和特殊事件" Style="{StaticResource Subtitle}" /></VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto"><Label Text="单次资金事件" Style="{StaticResource SectionTitle}" /><Button Grid.Column="1" Text="＋ 添加" Command="{Binding AddFundEventCommand}" /></Grid>
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Scenario.FundEvents}" Spacing="10">
+                <BindableLayout.ItemTemplate><DataTemplate>
+                    <Border Style="{StaticResource Card}"><VerticalStackLayout Spacing="7">
+                        <Grid ColumnDefinitions="*,Auto"><Entry Text="{Binding Name}" Placeholder="事件名称" FontFamily="OpenSansSemibold" /><Switch Grid.Column="1" IsToggled="{Binding IsEnabled}" OnColor="{StaticResource Primary}" /></Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <VerticalStackLayout><Label Text="日期" Style="{StaticResource Caption}" /><DatePicker Date="{Binding Date}" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="类型" Style="{StaticResource Caption}" /><Picker ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Scenario.FundTypeOptions}" ItemDisplayBinding="{Binding Display}" SelectedIndex="{Binding Type, Converter={StaticResource EnumIndex}, ConverterParameter=FundChangeType}" /></VerticalStackLayout>
+                        </Grid>
+                        <Label Text="金额" Style="{StaticResource Caption}" /><Entry Text="{Binding Amount}" Keyboard="Numeric" />
+                        <Entry Text="{Binding Notes}" Placeholder="备注（可选）" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Button Text="复制" Style="{StaticResource SecondaryButton}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DuplicateFundEventCommand}" CommandParameter="{Binding .}" /><Button Grid.Column="1" Text="删除" Style="{StaticResource DangerButton}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteFundEventCommand}" CommandParameter="{Binding .}" /></Grid>
+                    </VerticalStackLayout></Border>
+                </DataTemplate></BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0"><Label Text="定期资金计划" Style="{StaticResource SectionTitle}" /><Button Grid.Column="1" Text="＋ 添加" Command="{Binding AddRecurringPlanCommand}" /></Grid>
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Scenario.RecurringPlans}" Spacing="10">
+                <BindableLayout.ItemTemplate><DataTemplate>
+                    <Border Style="{StaticResource Card}"><VerticalStackLayout Spacing="7">
+                        <Grid ColumnDefinitions="*,Auto"><Entry Text="{Binding Name}" Placeholder="计划名称" FontFamily="OpenSansSemibold" /><Switch Grid.Column="1" IsToggled="{Binding IsEnabled}" OnColor="{StaticResource Primary}" /></Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <VerticalStackLayout><Label Text="开始" Style="{StaticResource Caption}" /><DatePicker Date="{Binding StartDate}" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="结束" Style="{StaticResource Caption}" /><DatePicker Date="{Binding EndDate}" /></VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <VerticalStackLayout><Label Text="资金类型" Style="{StaticResource Caption}" /><Picker ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Scenario.FundTypeOptions}" ItemDisplayBinding="{Binding Display}" SelectedIndex="{Binding Type, Converter={StaticResource EnumIndex}, ConverterParameter=FundChangeType}" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="重复方式" Style="{StaticResource Caption}" /><Picker ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Scenario.RecurrenceTypeOptions}" ItemDisplayBinding="{Binding Display}" SelectedIndex="{Binding RecurrenceType, Converter={StaticResource EnumIndex}, ConverterParameter=RecurrenceType}" /></VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <VerticalStackLayout><Label Text="金额" Style="{StaticResource Caption}" /><Entry Text="{Binding Amount}" Keyboard="Numeric" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="每隔 N 天" Style="{StaticResource Caption}" /><Entry Text="{Binding IntervalDays}" Keyboard="Numeric" /></VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <VerticalStackLayout><Label Text="每周执行日" Style="{StaticResource Caption}" /><Picker ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Scenario.WeekDayOptions}" ItemDisplayBinding="{Binding Display}" SelectedIndex="{Binding WeeklyDay, Converter={StaticResource EnumIndex}, ConverterParameter=DayOfWeek}" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="每月日期 1-31" Style="{StaticResource Caption}" /><Entry Text="{Binding MonthlyDay}" Keyboard="Numeric" /></VerticalStackLayout>
+                        </Grid>
+                        <Entry Text="{Binding Notes}" Placeholder="备注（可选）" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Button Text="复制" Style="{StaticResource SecondaryButton}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DuplicateRecurringPlanCommand}" CommandParameter="{Binding .}" /><Button Grid.Column="1" Text="删除" Style="{StaticResource DangerButton}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteRecurringPlanCommand}" CommandParameter="{Binding .}" /></Grid>
+                    </VerticalStackLayout></Border>
+                </DataTemplate></BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0"><Label Text="特殊事件、手续费与税费" Style="{StaticResource SectionTitle}" /><Button Grid.Column="1" Text="＋ 添加" Command="{Binding AddSpecialEventCommand}" /></Grid>
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Scenario.SpecialEvents}" Spacing="10">
+                <BindableLayout.ItemTemplate><DataTemplate>
+                    <Border Style="{StaticResource Card}"><VerticalStackLayout Spacing="7">
+                        <Grid ColumnDefinitions="*,Auto"><Entry Text="{Binding Name}" Placeholder="特殊事件名称" FontFamily="OpenSansSemibold" /><Switch Grid.Column="1" IsToggled="{Binding IsEnabled}" OnColor="{StaticResource Primary}" /></Grid>
+                        <Label Text="事件类型" Style="{StaticResource Caption}" /><Picker ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Scenario.SpecialTypeOptions}" ItemDisplayBinding="{Binding Display}" SelectedIndex="{Binding Type, Converter={StaticResource EnumIndex}, ConverterParameter=SpecialEventType}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <VerticalStackLayout><Label Text="开始" Style="{StaticResource Caption}" /><DatePicker Date="{Binding StartDate}" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="结束" Style="{StaticResource Caption}" /><DatePicker Date="{Binding EndDate}" /></VerticalStackLayout>
+                        </Grid>
+                        <Label Text="收费方式（手续费/税费使用）" Style="{StaticResource Caption}" /><Picker ItemsSource="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Scenario.ChargeMethodOptions}" ItemDisplayBinding="{Binding Display}" SelectedIndex="{Binding ChargeMethod, Converter={StaticResource EnumIndex}, ConverterParameter=ChargeMethod}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <VerticalStackLayout><Label Text="固定金额/手动金额/目标余额" Style="{StaticResource Caption}" /><Entry Text="{Binding Amount}" Keyboard="Numeric" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="比例 %" Style="{StaticResource Caption}" /><Entry Text="{Binding Rate}" Keyboard="Numeric" /></VerticalStackLayout>
+                        </Grid>
+                        <Entry Text="{Binding Notes}" Placeholder="备注（可选）" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8"><Button Text="复制" Style="{StaticResource SecondaryButton}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DuplicateSpecialEventCommand}" CommandParameter="{Binding .}" /><Button Grid.Column="1" Text="删除" Style="{StaticResource DangerButton}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteSpecialEventCommand}" CommandParameter="{Binding .}" /></Grid>
+                    </VerticalStackLayout></Border>
+                </DataTemplate></BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

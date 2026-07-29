@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Color x:Key="Primary">#566BFF</Color>
+    <Color x:Key="PrimaryDark">#4354D7</Color>
+    <Color x:Key="PrimarySoft">#E9ECFF</Color>
+    <Color x:Key="Success">#16A779</Color>
+    <Color x:Key="Danger">#E25563</Color>
+    <Color x:Key="Warning">#E69A2D</Color>
+    <Color x:Key="LightBackground">#F4F6FA</Color>
+    <Color x:Key="DarkBackground">#0E1420</Color>
+    <Color x:Key="LightSurface">#FFFFFF</Color>
+    <Color x:Key="DarkSurface">#182132</Color>
+    <Color x:Key="LightBorder">#E1E6EF</Color>
+    <Color x:Key="DarkBorder">#2A3549</Color>
+    <Color x:Key="LightText">#182033</Color>
+    <Color x:Key="DarkText">#F2F5FB</Color>
+    <Color x:Key="LightMuted">#667085</Color>
+    <Color x:Key="DarkMuted">#9BA7BA</Color>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+</ResourceDictionary>

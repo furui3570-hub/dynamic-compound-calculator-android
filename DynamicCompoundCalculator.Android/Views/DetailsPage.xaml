@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DynamicCompoundCalculator.Android.Views.DetailsPage"
+             Title="明细">
+    <Grid Padding="16,14,16,10" RowDefinitions="Auto,Auto,*" RowSpacing="10">
+        <Grid ColumnDefinitions="*,Auto">
+            <VerticalStackLayout><Label Text="每日明细" Style="{StaticResource PageTitle}" /><Label Text="共显示逐日资金、收益、费税和余额" Style="{StaticResource Subtitle}" /></VerticalStackLayout>
+            <Button Grid.Column="1" Text="导出" Command="{Binding ExportExcelCommand}" Style="{StaticResource SecondaryButton}" />
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="2*,*" ColumnSpacing="8">
+            <SearchBar Placeholder="日期、阶段或事件" Text="{Binding DailySearchText}" />
+            <Picker Grid.Column="1" ItemsSource="{Binding DailyFilterOptions}" SelectedItem="{Binding DailyFilter}" />
+        </Grid>
+        <CollectionView Grid.Row="2" ItemsSource="{Binding VisibleDailyRows}" SelectionMode="None">
+            <CollectionView.EmptyView><Label Text="暂无符合条件的每日明细" Style="{StaticResource Subtitle}" HorizontalOptions="Center" Margin="0,60" /></CollectionView.EmptyView>
+            <CollectionView.ItemTemplate><DataTemplate>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,9" Padding="13">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                        <VerticalStackLayout><Label Text="{Binding Date, StringFormat='{0:yyyy-MM-dd}'}" FontFamily="OpenSansSemibold" /><Label Text="{Binding ActiveRateStageName, TargetNullValue=无复利阶段}" Style="{StaticResource Caption}" /></VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="End"><Label Text="期末余额" Style="{StaticResource Caption}" HorizontalTextAlignment="End" /><Label Text="{Binding EndingBalance, StringFormat='{0:N2}'}" FontSize="17" FontFamily="OpenSansSemibold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="End" /></VerticalStackLayout>
+                        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*,*">
+                            <VerticalStackLayout><Label Text="净收益" Style="{StaticResource Caption}" /><Label Text="{Binding NetEarnings, StringFormat='{0:N2}'}" /></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1"><Label Text="追加/取出" Style="{StaticResource Caption}" /><Label><Label.FormattedText><FormattedString><Span Text="{Binding DepositAmount, StringFormat='{0:N2}'}" /><Span Text=" / " /><Span Text="{Binding WithdrawalAmount, StringFormat='{0:N2}'}" /></FormattedString></Label.FormattedText></Label></VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2"><Label Text="费/税" Style="{StaticResource Caption}" /><Label><Label.FormattedText><FormattedString><Span Text="{Binding Fee, StringFormat='{0:N2}'}" /><Span Text=" / " /><Span Text="{Binding Tax, StringFormat='{0:N2}'}" /></FormattedString></Label.FormattedText></Label></VerticalStackLayout>
+                        </Grid>
+                        <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding EventsSummary, TargetNullValue=无事件}" Style="{StaticResource Caption}" MaxLines="2" LineBreakMode="TailTruncation" />
+                    </Grid>
+                </Border>
+            </DataTemplate></CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

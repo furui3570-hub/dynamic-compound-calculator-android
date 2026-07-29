@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <!-- AAPT2 对超长 Windows 路径仍有限制，Android 构建缓存使用短路径。 -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'DynamicCompoundCalculator.Android'">
+    <BaseIntermediateOutputPath>$(LOCALAPPDATA)\DccAndroidBuild\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(LOCALAPPDATA)\DccAndroidBuild\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>
